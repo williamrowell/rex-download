@@ -4,7 +4,7 @@ A [Rex](https://www.superlogical.com/rex) plugin that downloads a file from the
 focused terminal's machine (local, `ssh://`, or a Rex Tailscale host) to a
 folder on your computer, `~/Downloads` by default.
 
-1. Press **Cmd+Shift+D** (or run **Download File…** from the command palette).
+1. Press **Option+Cmd+S** (or run **Download File…** from the command palette).
 2. Pick a file from the terminal's working directory. Enter on a folder opens
    it, `..` goes up, and typing a path (`build/app.tar.gz`, `~/logs/x.log`,
    `/var/tmp/y`) jumps straight to it.
@@ -15,7 +15,8 @@ Or download a filename you can see:
 1. Double-click a filename in the terminal (drag-select a name with spaces).
    This needs **Copy on Selection** on (Settings > Terminal > Selection), or
    press Cmd+C after selecting.
-2. Press **meh+D** (Ctrl+Option+Shift+D).
+2. Press **Option+Shift+Cmd+S** (or run **Download Selected File** from the
+   command palette).
 3. Confirm.
 
 The selection is resolved the way the terminal would resolve it, so a
@@ -24,9 +25,12 @@ prefix, and a `:LINE:COL` suffix like grep's are stripped. If the text isn't
 a file there, the picker opens in that folder, filtered to the name.
 
 Rex can't bind mouse clicks, so a real modifier-click isn't possible.
-Double-click then a shortcut is the closest it gets. Rex has no `hyper` or
-`meh` names, so they're written out as `ctrl+alt+shift+d` (meh) or
-`cmd+ctrl+alt+shift+d` (hyper). No default Rex shortcut uses either.
+Double-click then a shortcut is the closest it gets.
+
+Neither shortcut is used by Rex for Mac or macOS by default. To pick others,
+see [Options](#options). Keys are written as in
+[Rex's keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts):
+`alt` is Option, and a hyper key is `cmd+ctrl+alt+shift+KEY`.
 
 Either way, the copy runs in the background, and a system notification tells you when it
 finishes. An existing file is never overwritten: a second `report.pdf` is
@@ -55,18 +59,24 @@ Then add this line to `~/.config/rex/init.lua`:
 require("download").setup()
 ```
 
-Then run `rex config reload`. To update, run the same `curl` again and reload.
+**Then reload the configuration** so the shortcuts take effect: choose
+**Reload Config** in the command palette, or run `rex config reload`. Reload
+again after changing options or updating the file. To update, run the same
+`curl` again.
 
 If you set `XDG_CONFIG_HOME`, your configuration is in
 `$XDG_CONFIG_HOME/rex/` instead, so save the file there.
 
 ## Options
 
+Pass a table to `setup` to change the defaults, then reload the
+configuration:
+
 ```lua
 require("download").setup{
   dir = "~/Downloads",   -- where files land
-  key = "cmd+shift+d",   -- the picker; false leaves it unbound
-  selection_key = "ctrl+alt+shift+d",  -- the copied selection (meh+D); false leaves it unbound
+  key = "alt+cmd+s",               -- the picker; false leaves it unbound
+  selection_key = "alt+shift+cmd+s", -- the copied selection; false leaves it unbound
   confirm = true,        -- ask before copying
   show_hidden = false,   -- list dotfiles in the picker
   notify = true,         -- notify when a download finishes (osascript / notify-send)

@@ -7,8 +7,8 @@
 --   require("download").setup()             -- defaults below
 --   require("download").setup{
 --     dir = "~/Desktop/inbox",
---     key = "cmd+shift+d",                   -- false leaves it unbound
---     selection_key = "ctrl+alt+shift+d",    -- meh+D
+--     key = "alt+cmd+s",                     -- false leaves it unbound
+--     selection_key = "alt+shift+cmd+s",
 --     hosts = { devbox = { scp = "alice@devbox" } },
 --   }
 --
@@ -19,7 +19,7 @@
 -- straight to it (relative to the listed folder, or absolute, or ~/…).
 --
 -- Or double-click a filename in the terminal (with Copy on Selection on, or
--- then Cmd+C) and press meh+D: the same confirmation appears for that file.
+-- then Cmd+C) and press Option+Shift+Cmd+S: the same confirmation appears for that file.
 -- If the text isn't a file there, the picker opens filtered to it.
 --
 -- Install this in the configuration of the machine you want files to land
@@ -30,8 +30,8 @@ local M = {}
 
 M.defaults = {
   dir = "~/Downloads",   -- where files land, on the machine running this config
-  key = "cmd+shift+d",   -- browse and pick; false to leave it unbound
-  selection_key = "ctrl+alt+shift+d", -- "meh+D": download the copied selection
+  key = "alt+cmd+s",     -- browse and pick; false to leave it unbound
+  selection_key = "alt+shift+cmd+s", -- download the copied selection; false to leave it unbound
   confirm = true,        -- ask before copying
   show_hidden = false,   -- list dotfiles in the picker
   notify = true,         -- system notification when a download finishes
